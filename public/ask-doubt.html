@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask a Doubt | Learnova</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f8f3fc;
+            color: #35105f;
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(53, 16, 95, 0.06);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 700;
+            color: #7624b5;
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: #7624b5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 750px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 28px;
+        }
+
+        .heading h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #806b91;
+            line-height: 1.7;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(76, 32, 110, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e5d7ef;
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+            font-size: 15px;
+            color: #35105f;
+            background: white;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #7624b5;
+            box-shadow: 0 0 0 3px rgba(118, 36, 181, 0.1);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .subject-options {
+            margin-top: 12px;
+            padding: 16px;
+            background: #f8f3fc;
+            border-radius: 12px;
+        }
+
+        .subject-options p {
+            font-size: 14px;
+            color: #806b91;
+            margin-bottom: 12px;
+        }
+
+        .new-subject-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .new-subject-row input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .add-button {
+            background: #ead4fa;
+            color: #64229a;
+            border: none;
+            border-radius: 10px;
+            padding: 0 18px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .add-button:hover {
+            background: #dfc0f5;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #7624b5;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 5px;
+        }
+
+        .submit-button:hover {
+            background: #5d198f;
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            main {
+                margin: 35px auto;
+            }
+
+            .form-card {
+                padding: 23px;
+            }
+
+            .heading h1 {
+                font-size: 29px;
+            }
+
+            .new-subject-row {
+                flex-direction: column;
+            }
+
+            .add-button {
+                padding: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Learnova.</a>
+        <a href="dashboard.html" class="back-link">← Dashboard</a>
+    </header>
+
+    <main>
+
+        <div class="heading">
+            <h1>Ask Your Doubt</h1>
+            <p>Share your question with the Learnova community and get help from fellow students and teachers.</p>
+        </div>
+
+        <div class="form-card">
+
+            <form id="doubtForm">
+
+                <div class="form-group">
+                    <label for="title">Question Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Write a clear title for your question"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Select Subject</label>
+
+                    <select id="subject" required>
+                        <option value="">Loading subjects...</option>
+                    </select>
+
+                    <div class="subject-options">
+                        <p>Can't find your subject? Add it here.</p>
+
+                        <div class="new-subject-row">
+                            <input
+                                type="text"
+                                id="newSubject"
+                                placeholder="Enter a new subject name"
+                                maxlength="100"
+                            >
+
+                            <button
+                                type="button"
+                                class="add-button"
+                                id="addSubjectBtn"
+                            >
+                                + Add Subject
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Describe Your Question</label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Explain your question in detail..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Post My Question
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script>
+        const subjectSelect = document.getElementById("subject");
+        const newSubjectInput = document.getElementById("newSubject");
+        const addSubjectBtn = document.getElementById("addSubjectBtn");
+        const message = document.getElementById("message");
+        const doubtForm = document.getElementById("doubtForm");
+
+        // Load all subjects from database
+        async function loadSubjects(selectedId = "") {
+            try {
+                const response = await fetch("/api/doubts/subjects");
+                const subjects = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(subjects.message || "Unable to load subjects.");
+                }
+
+                subjectSelect.innerHTML =
+                    '<option value="">Choose a subject</option>';
+
+                subjects.forEach(subject => {
+                    const option = document.createElement("option");
+
+                    option.value = subject.subject_id;
+                    option.textContent = subject.subject_name;
+
+                    subjectSelect.appendChild(option);
+                });
+
+                if (selectedId) {
+                    subjectSelect.value = selectedId;
+                }
+
+            } catch (error) {
+                subjectSelect.innerHTML =
+                    '<option value="">Could not load subjects</option>';
+
+                message.style.color = "#c0392b";
+                message.textContent = error.message;
+            }
+        }
+
+        // Add a new subject
+        addSubjectBtn.addEventListener("click", async () => {
+            const subjectName = newSubjectInput.value.trim();
+
+            if (!subjectName) {
+                message.style.color = "#c0392b";
+                message.textContent = "Please enter a subject name.";
+                return;
+            }
+
+            addSubjectBtn.disabled = true;
+            addSubjectBtn.textContent = "Adding...";
+
+            try {
+                const response = await fetch("/api/doubts/subjects", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        subject_name: subjectName
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to add subject.");
+                }
+
+                await loadSubjects(data.subject.subject_id);
+
+                newSubjectInput.value = "";
+
+                message.style.color = "#27834a";
+                message.textContent = "Subject added successfully! You can now use it.";
+
+            } catch (error) {
+                message.style.color = "#c0392b";
+                message.textContent = error.message;
+            } finally {
+                addSubjectBtn.disabled = false;
+                addSubjectBtn.textContent = "+ Add Subject";
+            }
+        });
+
+        // Submit a doubt
+        doubtForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            message.textContent = "";
+
+            const title = document.getElementById("title").value.trim();
+            const subject_id = subjectSelect.value;
+            const description = document.getElementById("description").value.trim();
+
+            if (!subject_id) {
+                message.style.color = "#c0392b";
+                message.textContent = "Please select a subject.";
+                return;
+            }
+
+            try {
+                const response = await fetch("/api/doubts", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        title,
+                        description,
+                        subject_id
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to post your question.");
+                }
+
+                message.style.color = "#27834a";
+                message.textContent = data.message;
+
+                doubtForm.reset();
+                await loadSubjects();
+
+            } catch (error) {
+                message.style.color = "#c0392b";
+                message.textContent = error.message;
+            }
+        });
+
+        // Initial loading
+        loadSubjects();
+    </script>
+
+</body>
+</html>

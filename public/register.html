@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Learnova</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 16px;
+            background: linear-gradient(135deg, #f5e9ff, #ead4fa);
+            font-family: Arial, sans-serif;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 38px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(64, 16, 120, 0.12);
+        }
+
+        .auth-card h1 {
+            color: #401078;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .auth-card p {
+            color: #777;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .auth-card label {
+            display: block;
+            color: #401078;
+            font-weight: 600;
+            margin: 15px 0 7px;
+        }
+
+        .auth-card input,
+        .auth-card select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dfc9f2;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .auth-card input:focus,
+        .auth-card select:focus {
+            border-color: #7624b5;
+        }
+
+        .auth-card button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #7624b5;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .auth-card button:hover {
+            background: #401078;
+        }
+
+        #registerMessage {
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .auth-link {
+            margin-top: 22px;
+            text-align: center;
+            color: #666;
+        }
+
+        .auth-link a {
+            color: #7624b5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="auth-page">
+        <div class="auth-card">
+
+            <h1>Join Learnova</h1>
+            <p>Create your account and start learning together.</p>
+
+            <form id="registerForm">
+
+                <label for="full_name">Full Name</label>
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="At least 8 characters"
+                    minlength="8"
+                    required
+                >
+
+                <label for="role">Register As</label>
+                <select id="role" name="role" required>
+                    <option value="">Select your role</option>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                </select>
+
+                <label for="degree">Degree / Qualification</label>
+                <input
+                    type="text"
+                    id="degree"
+                    name="degree"
+                    placeholder="e.g. BS Computer Science"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="specialization">Primary Subject</label>
+                <input
+                    type="text"
+                    id="specialization"
+                    name="specialization"
+                    placeholder="e.g. Web Engineering"
+                    maxlength="100"
+                    required
+                >
+
+                <button type="submit">Create Account</button>
+
+                <div id="registerMessage" role="status"></div>
+
+            </form>
+
+            <div class="auth-link">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const registerForm = document.getElementById("registerForm");
+        const message = document.getElementById("registerMessage");
+
+        registerForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(registerForm);
+            const userData = Object.fromEntries(formData.entries());
+
+            message.style.color = "#7624b5";
+            message.textContent = "Creating your account...";
+
+            try {
+                const response = await fetch("/api/auth/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message);
+                }
+
+                message.style.color = "green";
+                message.textContent = "Account created successfully!";
+
+                setTimeout(() => {
+                    window.location.href = "dashboard.html";
+                }, 1200);
+
+            } catch (error) {
+                message.style.color = "red";
+                message.textContent = error.message;
+            }
+        });
+    </script>
+
+</body>
+</html>

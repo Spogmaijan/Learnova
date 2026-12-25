@@ -1,0 +1,1354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Questions | Learnova</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f8f3fc;
+            color: #35105f;
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 15px rgba(53, 16, 95, 0.06);
+        }
+
+        .logo {
+            color: #7624b5;
+            font-size: 25px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #6d5780;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .ask-button {
+            background: #7624b5;
+            color: white !important;
+            padding: 11px 18px;
+            border-radius: 9px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #806b91;
+            line-height: 1.7;
+        }
+
+        .search-section {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            display: grid;
+            grid-template-columns: 1fr 260px;
+            gap: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 25px rgba(76, 32, 110, 0.05);
+        }
+
+        .search-section input,
+        .search-section select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e5d7ef;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: white;
+            color: #35105f;
+        }
+
+        .search-section input:focus,
+        .search-section select:focus {
+            border-color: #7624b5;
+        }
+
+        .results-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .results-heading h2 {
+            font-size: 21px;
+        }
+
+        #questionCount {
+            color: #806b91;
+            font-size: 14px;
+        }
+
+        .questions-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .question-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #f0e7f7;
+            box-shadow: 0 5px 20px rgba(76, 32, 110, 0.04);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .subject-tag {
+            display: inline-block;
+            background: #f1e4fc;
+            color: #7624b5;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status {
+            font-size: 12px;
+            color: #8b6a9f;
+            font-weight: 600;
+        }
+
+        .question-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .description {
+            color: #806b91;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .card-bottom {
+            border-top: 1px solid #f0e7f7;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .author {
+            color: #806b91;
+            font-size: 13px;
+        }
+
+        .author strong {
+            color: #54247b;
+        }
+
+        .question-actions,
+        .answer-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .edit-btn,
+        .delete-btn,
+        .accept-answer-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 7px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #eee2fa;
+            color: #7624b5;
+        }
+
+        .delete-btn {
+            background: #ffe8e8;
+            color: #c0392b;
+        }
+
+        .accept-answer-btn {
+            background: #7624b5;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #dfc9f3;
+        }
+
+        .delete-btn:hover {
+            background: #ffd4d4;
+        }
+
+        .accept-answer-btn:hover {
+            background: #5d198f;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .answers-section {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid #f0e7f7;
+        }
+
+        .answers-title {
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .answer-card {
+            background: #faf7fd;
+            border: 1px solid #eee3f6;
+            padding: 16px;
+            border-radius: 11px;
+            margin-bottom: 12px;
+        }
+
+        /* ACCEPTED ANSWER DESIGN */
+
+        .accepted-answer-card {
+            border: 1px solid #9acba8;
+            background: #f3fbf5;
+        }
+
+        .accepted-badge {
+            display: inline-block;
+            background: #e0f5e6;
+            color: #247a3d;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .answer-text {
+            color: #665273;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-bottom: 10px;
+        }
+
+        .answer-meta {
+            font-size: 12px;
+            color: #947da3;
+        }
+
+        .answer-meta strong {
+            color: #7624b5;
+        }
+
+        .no-answers {
+            color: #947da3;
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .answer-form {
+            margin-top: 18px;
+        }
+
+        .answer-form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .answer-form textarea {
+            width: 100%;
+            min-height: 95px;
+            resize: vertical;
+            padding: 13px;
+            border: 1px solid #e5d7ef;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            color: #35105f;
+        }
+
+        .answer-form textarea:focus {
+            border-color: #7624b5;
+        }
+
+        .post-answer-btn {
+            margin-top: 10px;
+            padding: 11px 20px;
+            background: #7624b5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .post-answer-btn:hover {
+            background: #5d198f;
+        }
+
+        .answer-message {
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .empty-state,
+        .loading-state {
+            background: white;
+            padding: 45px 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: #806b91;
+            line-height: 1.8;
+        }
+
+        .empty-state h3 {
+            color: #35105f;
+            margin-bottom: 8px;
+        }
+
+        .error-message {
+            color: #c0392b;
+            background: #fff0f0;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .container {
+                margin: 32px auto;
+            }
+
+            .page-heading h1 {
+                font-size: 30px;
+            }
+
+            .search-section {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+
+            .question-card {
+                padding: 19px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            header {
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Learnova.</a>
+
+    <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="ask-doubt.html" class="ask-button" id="askLink">
+            + Ask a Doubt
+        </a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <h1>Explore Questions</h1>
+        <p>
+            Discover questions, share knowledge, and learn together
+            with the Learnova community.
+        </p>
+    </section>
+
+    <section class="search-section">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search questions by title or keyword..."
+        >
+
+        <select id="subjectFilter">
+            <option value="">All Subjects</option>
+        </select>
+    </section>
+
+    <section>
+        <div class="results-heading">
+            <h2>Community Questions</h2>
+            <span id="questionCount">Loading...</span>
+        </div>
+
+        <div id="questionsList" class="questions-list">
+            <div class="loading-state">Loading questions...</div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const questionsList = document.getElementById("questionsList");
+    const searchInput = document.getElementById("searchInput");
+    const subjectFilter = document.getElementById("subjectFilter");
+    const questionCount = document.getElementById("questionCount");
+    const askLink = document.getElementById("askLink");
+
+    let allQuestions = [];
+    let lastQuestionsSnapshot = "";
+    let currentUser = null;
+
+    // ======================================
+    // CHECK LOGGED-IN USER
+    // ======================================
+
+    async function checkUser() {
+        try {
+            const response = await fetch("/api/auth/me");
+            const data = await response.json();
+
+            if (!response.ok || !data.user) {
+                window.location.href = "login.html";
+                return false;
+            }
+
+            currentUser = data.user;
+
+            if (String(data.user.role).toLowerCase() === "teacher") {
+                askLink.style.display = "none";
+            }
+
+            return true;
+
+        } catch (error) {
+            window.location.href = "login.html";
+            return false;
+        }
+    }
+
+    // ======================================
+    // LOAD SUBJECTS
+    // ======================================
+
+    async function loadSubjects() {
+        const response = await fetch("/api/doubts/subjects");
+
+        if (!response.ok) {
+            throw new Error("Unable to load subjects.");
+        }
+
+        const subjects = await response.json();
+
+        subjects.forEach(subject => {
+            const option = document.createElement("option");
+
+            option.value = subject.subject_id;
+            option.textContent = subject.subject_name;
+
+            subjectFilter.appendChild(option);
+        });
+    }
+
+    // ======================================
+    // LOAD QUESTIONS
+    // ======================================
+
+    async function loadQuestions() {
+        const response = await fetch("/api/doubts", {
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load questions.");
+        }
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid questions data received.");
+        }
+
+        allQuestions = data;
+        lastQuestionsSnapshot = JSON.stringify(data);
+
+        filterQuestions();
+    }
+
+    // ======================================
+    // ESCAPE HTML
+    // ======================================
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+
+    // ======================================
+    // FORMAT DATE
+    // ======================================
+
+    function formatDate(value) {
+        if (!value) return "";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "";
+
+        return date.toLocaleDateString("en", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    // ======================================
+    // CHECK QUESTION OWNERSHIP
+    // ======================================
+
+    function isMyQuestion(question) {
+        return currentUser &&
+            String(currentUser.role).toLowerCase() === "student" &&
+            Number(question.user_id) === Number(currentUser.user_id);
+    }
+
+    // ======================================
+    // CHECK ANSWER OWNERSHIP
+    // ======================================
+
+    function isMyAnswer(answer) {
+        return currentUser &&
+            Number(answer.user_id) === Number(currentUser.user_id);
+    }
+
+    // ======================================
+    // DISPLAY QUESTIONS
+    // ======================================
+
+    function displayQuestions(questions) {
+        questionCount.textContent =
+            questions.length +
+            (questions.length === 1 ? " question" : " questions");
+
+        if (questions.length === 0) {
+            questionsList.innerHTML = `
+                <div class="empty-state">
+                    <h3>No questions found</h3>
+                    <p>
+                        Try another search or subject, or be the first
+                        to post a question!
+                    </p>
+                </div>
+            `;
+            return;
+        }
+
+        questionsList.innerHTML = questions.map(question => `
+            <article class="question-card"
+                data-id="${Number(question.doubt_id)}">
+
+                <div class="card-top">
+                    <span class="subject-tag">
+                        ${escapeHTML(question.subject_name)}
+                    </span>
+
+                    <span class="status">
+                        ${escapeHTML(question.status || "Open")}
+                    </span>
+                </div>
+
+                <h3>${escapeHTML(question.title)}</h3>
+
+                <p class="description">${escapeHTML(question.description)}</p>
+
+                <div class="card-bottom">
+                    <span class="author">
+                        Asked by
+                        <strong>${escapeHTML(question.full_name)}</strong>
+                        (${escapeHTML(question.role)})
+                    </span>
+
+                    <span class="author">
+                        ${formatDate(question.created_at)}
+                    </span>
+                </div>
+
+                ${isMyQuestion(question) ? `
+                    <div class="question-actions">
+                        <button
+                            type="button"
+                            class="edit-btn edit-question-btn"
+                            data-id="${Number(question.doubt_id)}">
+                            Edit Question
+                        </button>
+
+                        <button
+                            type="button"
+                            class="delete-btn delete-question-btn"
+                            data-id="${Number(question.doubt_id)}">
+                            Delete Question
+                        </button>
+                    </div>
+                ` : ""}
+
+                <section class="answers-section">
+                    <h4 class="answers-title">Answers</h4>
+
+                    <div class="answers-list">
+                        Loading answers...
+                    </div>
+
+                    <form class="answer-form"
+                        data-id="${Number(question.doubt_id)}">
+
+                        <label>Your Answer</label>
+
+                        <textarea
+                            name="answer_text"
+                            placeholder="Share your knowledge and help this student..."
+                            required
+                        ></textarea>
+
+                        <button type="submit" class="post-answer-btn">
+                            Post Answer
+                        </button>
+
+                        <p class="answer-message"></p>
+                    </form>
+                </section>
+
+            </article>
+        `).join("");
+
+        questions.forEach(question => {
+            loadAnswers(question.doubt_id);
+        });
+    }
+
+    // ======================================
+    // EDIT A QUESTION
+    // ======================================
+
+    questionsList.addEventListener("click", async event => {
+        const editButton = event.target.closest(".edit-question-btn");
+
+        if (!editButton) return;
+
+        const doubtId = Number(editButton.dataset.id);
+
+        const question = allQuestions.find(
+            item => Number(item.doubt_id) === doubtId
+        );
+
+        if (!question || !isMyQuestion(question)) {
+            alert("You can only edit your own questions.");
+            return;
+        }
+
+        const newTitle = prompt("Edit your question title:", question.title);
+
+        if (newTitle === null) return;
+
+        const newDescription = prompt(
+            "Edit your question description:",
+            question.description
+        );
+
+        if (newDescription === null) return;
+
+        const newSubject = prompt(
+            "Enter the subject ID:",
+            question.subject_id
+        );
+
+        if (newSubject === null) return;
+
+        if (
+            !newTitle.trim() ||
+            !newDescription.trim() ||
+            !String(newSubject).trim() ||
+            !Number.isInteger(Number(newSubject)) ||
+            Number(newSubject) <= 0
+        ) {
+            alert("Please enter valid question details and subject ID.");
+            return;
+        }
+
+        editButton.disabled = true;
+        editButton.textContent = "Updating...";
+
+        try {
+            const response = await fetch(`/api/doubts/${doubtId}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    title: newTitle.trim(),
+                    description: newDescription.trim(),
+                    subject_id: Number(newSubject)
+                })
+            });
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to update question.");
+            }
+
+            alert(data.message || "Question updated successfully!");
+
+            await loadQuestions();
+
+        } catch (error) {
+            alert(error.message);
+            editButton.disabled = false;
+            editButton.textContent = "Edit Question";
+        }
+    });
+
+    // ======================================
+    // DELETE A QUESTION
+    // ======================================
+
+    questionsList.addEventListener("click", async event => {
+        const deleteButton = event.target.closest(".delete-question-btn");
+
+        if (!deleteButton) return;
+
+        const doubtId = Number(deleteButton.dataset.id);
+
+        const question = allQuestions.find(
+            item => Number(item.doubt_id) === doubtId
+        );
+
+        if (!question || !isMyQuestion(question)) {
+            alert("You can only delete your own questions.");
+            return;
+        }
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this question? Its answers will also be deleted."
+        );
+
+        if (!confirmed) return;
+
+        deleteButton.disabled = true;
+        deleteButton.textContent = "Deleting...";
+
+        try {
+            const response = await fetch(`/api/doubts/${doubtId}`, {
+                method: "DELETE"
+            });
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to delete question.");
+            }
+
+            alert(data.message || "Question deleted successfully!");
+
+            await loadQuestions();
+
+        } catch (error) {
+            alert(error.message);
+            deleteButton.disabled = false;
+            deleteButton.textContent = "Delete Question";
+        }
+    });
+
+    // ======================================
+    // LOAD ANSWERS
+    // ======================================
+
+    async function loadAnswers(doubtId) {
+        const card = document.querySelector(
+            `.question-card[data-id="${Number(doubtId)}"]`
+        );
+
+        if (!card) return;
+
+        const answersList = card.querySelector(".answers-list");
+
+        try {
+            const response = await fetch(
+                `/api/doubts/${Number(doubtId)}/answers`,
+                { cache: "no-store" }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load answers.");
+            }
+
+            const answers = await response.json();
+
+            if (!Array.isArray(answers)) {
+                throw new Error("Invalid answers data received.");
+            }
+
+            if (answers.length === 0) {
+                answersList.innerHTML = `
+                    <p class="no-answers">
+                        No answers yet. Be the first to help!
+                    </p>
+                `;
+                return;
+            }
+
+            const question = allQuestions.find(
+                item => Number(item.doubt_id) === Number(doubtId)
+            );
+
+            const questionOwner = question && isMyQuestion(question);
+
+            answersList.innerHTML = answers.map(answer => {
+
+                const accepted = Number(answer.is_accepted) === 1;
+
+                return `
+                    <div class="answer-card ${accepted ? "accepted-answer-card" : ""}"
+                        data-answer-id="${Number(answer.answer_id)}">
+
+                        ${accepted ? `
+                            <span class="accepted-badge">
+                                ✓ Accepted Answer
+                            </span>
+                        ` : ""}
+
+                        <p class="answer-text">${escapeHTML(answer.answer_text)}</p>
+
+                        <div class="answer-meta">
+                            Answered by
+                            <strong>${escapeHTML(answer.full_name)}</strong>
+                            (${escapeHTML(answer.role)})
+                            · ${formatDate(answer.created_at)}
+                        </div>
+
+                        ${isMyAnswer(answer) ? `
+                            <div class="answer-actions">
+
+                                <button
+                                    type="button"
+                                    class="edit-btn edit-answer-btn"
+                                    data-doubt-id="${Number(doubtId)}"
+                                    data-answer-id="${Number(answer.answer_id)}">
+                                    Edit Answer
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="delete-btn delete-answer-btn"
+                                    data-doubt-id="${Number(doubtId)}"
+                                    data-answer-id="${Number(answer.answer_id)}">
+                                    Delete Answer
+                                </button>
+
+                            </div>
+                        ` : ""}
+
+                        ${questionOwner && !accepted ? `
+                            <div class="answer-actions">
+
+                                <button
+                                    type="button"
+                                    class="accept-answer-btn"
+                                    data-doubt-id="${Number(doubtId)}"
+                                    data-answer-id="${Number(answer.answer_id)}">
+                                    Accept Answer
+                                </button>
+
+                            </div>
+                        ` : ""}
+
+                    </div>
+                `;
+            }).join("");
+
+        } catch (error) {
+            answersList.textContent = error.message;
+        }
+    }
+
+    // ======================================
+    // EDIT AN ANSWER
+    // ======================================
+
+    questionsList.addEventListener("click", async event => {
+        const editButton = event.target.closest(".edit-answer-btn");
+
+        if (!editButton) return;
+
+        const doubtId = Number(editButton.dataset.doubtId);
+        const answerId = Number(editButton.dataset.answerId);
+
+        const answerCard = editButton.closest(".answer-card");
+
+        if (!answerCard) return;
+
+        const oldAnswer = answerCard.querySelector(".answer-text").textContent.trim();
+
+        const newAnswer = prompt("Edit your answer:", oldAnswer);
+
+        if (newAnswer === null) return;
+
+        if (!newAnswer.trim()) {
+            alert("Please write an answer.");
+            return;
+        }
+
+        editButton.disabled = true;
+        editButton.textContent = "Updating...";
+
+        try {
+            const response = await fetch(
+                `/api/doubts/${doubtId}/answers/${answerId}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        answer_text: newAnswer.trim()
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to edit answer.");
+            }
+
+            alert(data.message || "Answer updated successfully!");
+
+            await loadAnswers(doubtId);
+
+        } catch (error) {
+            alert(error.message);
+            editButton.disabled = false;
+            editButton.textContent = "Edit Answer";
+        }
+    });
+
+    // ======================================
+    // DELETE AN ANSWER
+    // ======================================
+
+    questionsList.addEventListener("click", async event => {
+        const deleteButton = event.target.closest(".delete-answer-btn");
+
+        if (!deleteButton) return;
+
+        const doubtId = Number(deleteButton.dataset.doubtId);
+        const answerId = Number(deleteButton.dataset.answerId);
+
+        const confirmed = confirm(
+            "Are you sure you want to delete your answer?"
+        );
+
+        if (!confirmed) return;
+
+        deleteButton.disabled = true;
+        deleteButton.textContent = "Deleting...";
+
+        try {
+            const response = await fetch(
+                `/api/doubts/${doubtId}/answers/${answerId}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to delete answer.");
+            }
+
+            alert(data.message || "Answer deleted successfully!");
+
+            await loadAnswers(doubtId);
+
+        } catch (error) {
+            alert(error.message);
+            deleteButton.disabled = false;
+            deleteButton.textContent = "Delete Answer";
+        }
+    });
+
+    // ======================================
+    // ACCEPT AN ANSWER
+    // ======================================
+
+    questionsList.addEventListener("click", async event => {
+
+        const acceptButton = event.target.closest(".accept-answer-btn");
+
+        if (!acceptButton) return;
+
+        const doubtId = Number(acceptButton.dataset.doubtId);
+        const answerId = Number(acceptButton.dataset.answerId);
+
+        const question = allQuestions.find(
+            item => Number(item.doubt_id) === doubtId
+        );
+
+        if (!question || !isMyQuestion(question)) {
+            alert("Only the question owner can accept an answer.");
+            return;
+        }
+
+        const confirmed = confirm(
+            "Are you sure you want to accept this answer?"
+        );
+
+        if (!confirmed) return;
+
+        acceptButton.disabled = true;
+        acceptButton.textContent = "Accepting...";
+
+        try {
+
+            const response = await fetch(
+                `/api/doubts/${doubtId}/answers/${answerId}/accept`,
+                {
+                    method: "PUT"
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to accept this answer."
+                );
+            }
+
+            alert(data.message || "Answer accepted successfully!");
+
+            await loadAnswers(doubtId);
+
+        } catch (error) {
+
+            alert(error.message);
+
+            acceptButton.disabled = false;
+            acceptButton.textContent = "Accept Answer";
+
+        }
+
+    });
+
+    // ======================================
+    // POST AN ANSWER
+    // ======================================
+
+    questionsList.addEventListener("submit", async event => {
+        if (!event.target.matches(".answer-form")) return;
+
+        event.preventDefault();
+
+        const form = event.target;
+        const doubtId = form.dataset.id;
+        const answerInput = form.querySelector("textarea");
+        const button = form.querySelector("button");
+        const message = form.querySelector(".answer-message");
+
+        const answerText = answerInput.value.trim();
+
+        if (!answerText) {
+            message.style.color = "#c0392b";
+            message.textContent = "Please write an answer.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Posting...";
+
+        try {
+            const response = await fetch(
+                `/api/doubts/${Number(doubtId)}/answers`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        answer_text: answerText
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to post answer."
+                );
+            }
+
+            message.style.color = "#27834a";
+            message.textContent = data.message || "Answer posted successfully!";
+
+            answerInput.value = "";
+
+            await loadAnswers(doubtId);
+
+        } catch (error) {
+            message.style.color = "#c0392b";
+            message.textContent = error.message;
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Post Answer";
+        }
+    });
+
+    // ======================================
+    // SEARCH AND FILTER QUESTIONS
+    // ======================================
+
+    function filterQuestions() {
+        const searchText = searchInput.value.toLowerCase().trim();
+        const selectedSubject = subjectFilter.value;
+
+        const filtered = allQuestions.filter(question => {
+
+            const matchesSearch =
+                String(question.title || "").toLowerCase().includes(searchText) ||
+                String(question.description || "").toLowerCase().includes(searchText) ||
+                String(question.subject_name || "").toLowerCase().includes(searchText);
+
+            const matchesSubject =
+                !selectedSubject ||
+                String(question.subject_id) === selectedSubject;
+
+            return matchesSearch && matchesSubject;
+        });
+
+        displayQuestions(filtered);
+    }
+
+    searchInput.addEventListener("input", filterQuestions);
+    subjectFilter.addEventListener("change", filterQuestions);
+
+    // ======================================
+    // AUTOMATIC REFRESH
+    // ======================================
+
+    function startAutoRefresh() {
+        setInterval(async () => {
+
+            try {
+                const response = await fetch("/api/doubts", {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) return;
+
+                const data = await response.json();
+
+                if (!Array.isArray(data)) return;
+
+                const newSnapshot = JSON.stringify(data);
+
+                if (newSnapshot !== lastQuestionsSnapshot) {
+
+                    const drafts = {};
+
+                    document.querySelectorAll(".answer-form").forEach(form => {
+                        drafts[form.dataset.id] =
+                            form.querySelector("textarea").value;
+                    });
+
+                    allQuestions = data;
+                    lastQuestionsSnapshot = newSnapshot;
+
+                    filterQuestions();
+
+                    Object.entries(drafts).forEach(([id, value]) => {
+
+                        const form = document.querySelector(
+                            `.answer-form[data-id="${id}"]`
+                        );
+
+                        if (form) {
+                            form.querySelector("textarea").value = value;
+                        }
+                    });
+
+                } else {
+
+                    const cards = document.querySelectorAll(".question-card");
+
+                    await Promise.all(
+                        Array.from(cards).map(card =>
+                            loadAnswers(card.dataset.id)
+                        )
+                    );
+
+                }
+
+            } catch (error) {
+                console.log("Automatic update:", error.message);
+            }
+
+        }, 5000);
+    }
+
+    // ======================================
+    // START PAGE
+    // ======================================
+
+    async function startPage() {
+
+        try {
+            const loggedIn = await checkUser();
+
+            if (!loggedIn) return;
+
+            await Promise.all([
+                loadSubjects(),
+                loadQuestions()
+            ]);
+
+            startAutoRefresh();
+
+        } catch (error) {
+
+            questionCount.textContent = "";
+
+            questionsList.innerHTML = `
+                <div class="error-message">
+                    ${escapeHTML(error.message)}
+                </div>
+            `;
+        }
+    }
+
+    startPage();
+</script>
+
+</body>
+</html>
