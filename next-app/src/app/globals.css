@@ -1,0 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap");
+
+:root {
+  --purple: #7624b5;
+  --dark-purple: #401078;
+  --deep-purple: #35105f;
+  --light-purple: #f5e9ff;
+  --soft-purple: #ead4fa;
+  --pink: #dfa6ff;
+  --text: #35105f;
+  --muted: #745b87;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: #f8f0ff;
+  font-family: "DM Sans", sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+.navbar {
+  min-height: 70px;
+  padding: 12px 7.3%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 2px 12px rgba(53,16,95,.06);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dark-purple);
+  font: 800 27px "Playfair Display", serif;
+}
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #6822a5;
+  border-radius: 12px 12px 12px 3px;
+  color: white;
+  background: #b77ae8;
+  font-family: "DM Sans", sans-serif;
+}
+.nav-actions { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; }
+.login-link { color: var(--deep-purple); }
+.signup-link, .primary-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 30px;
+  padding: 12px 22px;
+  color: white;
+  background: linear-gradient(120deg, #9c35d1, #6816a7);
+}
+.hero {
+  min-height: 470px;
+  padding: 65px 8%;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 48px;
+  color: white;
+  background: linear-gradient(110deg, #3d0d70 0%, #58148e 52%, #8427b8 100%);
+}
+.hero-content { max-width: 650px; }
+.eyebrow {
+  margin: 0 0 14px;
+  color: #b77ae8;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.hero .eyebrow { color: #e8c3ff; }
+h1, h2 { font-family: "Playfair Display", serif; }
+h1 { margin: 0; font-size: clamp(42px, 5vw, 64px); line-height: 1.08; }
+h1 span { color: #e4a9ff; }
+.hero-description { max-width: 520px; color: #f4e7ff; font-size: 16px; line-height: 1.7; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 25px; }
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  border: 1px solid #e9c5ff;
+  border-radius: 30px;
+  color: white;
+}
+.hero-art {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 28px;
+  background: radial-gradient(circle at 35% 25%, #dcaaff, transparent 32%), linear-gradient(145deg, #a54bd0, #4c147d);
+}
+.art-book {
+  width: 150px;
+  height: 170px;
+  display: grid;
+  place-items: center;
+  transform: rotate(-9deg);
+  border: 5px solid #f6eaff;
+  border-radius: 12px 22px 22px 12px;
+  color: #7624b5;
+  background: #fff;
+  box-shadow: 18px 20px 0 rgba(37,5,68,.25);
+  font-size: 62px;
+}
+.art-note {
+  position: absolute;
+  right: 18px;
+  bottom: 20px;
+  max-width: 210px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  color: var(--deep-purple);
+  background: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+.features { padding: 55px 8% 70px; text-align: center; }
+.features h2 { margin: 0 0 30px; color: var(--dark-purple); font-size: 36px; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; text-align: left; }
+.feature-card {
+  padding: 25px;
+  border: 1px solid #ead4fa;
+  border-radius: 17px;
+  background: rgba(255,255,255,.8);
+  box-shadow: 0 7px 22px rgba(82,26,130,.05);
+}
+.feature-dot { width: 12px; height: 12px; display: block; border-radius: 50%; background: var(--purple); }
+.feature-card h3 { color: var(--dark-purple); }
+.feature-card p { color: var(--muted); line-height: 1.6; }
+@media (max-width: 760px) {
+  .navbar { padding: 12px 5%; }
+  .hero { grid-template-columns: 1fr; padding: 45px 6%; gap: 28px; }
+  .hero-art { min-height: 240px; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .features { padding: 42px 6%; }
+  .features h2 { font-size: 30px; }
+}
+@media (max-width: 420px) {
+  .brand { font-size: 22px; }
+  .nav-actions { gap: 12px; font-size: 12px; }
+  .signup-link { padding: 10px 14px; }
+  h1 { font-size: 39px; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+}
